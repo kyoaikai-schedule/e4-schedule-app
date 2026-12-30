@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Calendar, CalendarDays, Settings, Moon, Sun, Clock, RefreshCw, AlertCircle, CheckCircle, Plus, Trash2, LogOut, Lock, Download, Upload, Edit2, Save, X, Eye, Users, FileSpreadsheet, Activity, Maximize2, Minimize2, ChevronUp, ChevronDown, RotateCcw, History, BarChart3, UserX, List, Shield, GripVertical } from 'lucide-react';
 import * as XLSX from 'xlsx-js-style';
@@ -5876,14 +5877,15 @@ const WardScheduleSystem = ({ session, departmentName }: { session: WardSession;
               const popY = editingCell.y;
               const showAbove = editingCell.y > window.innerHeight - 250;
 
-              return (
+              // 半透明の枠の中では位置の基準がずれるため、画面の一番外側に表示する
+              return createPortal(
                 <>
                   <div
-                    className="fixed inset-0 z-40"
+                    className="fixed inset-0 z-[60]"
                     onClick={() => setEditingCell(null)}
                   />
                   <div
-                    className="fixed z-50 bg-white rounded-xl shadow-2xl border-2 border-gray-200 p-3 w-[280px]"
+                    className="fixed z-[61] bg-white rounded-xl shadow-2xl border-2 border-gray-200 p-3 w-[280px]"
                     style={{
                       left: `${popX}px`,
                       top: showAbove ? undefined : `${popY + 4}px`,
@@ -5949,7 +5951,8 @@ const WardScheduleSystem = ({ session, departmentName }: { session: WardSession;
                       </button>
                     </div>
                   </div>
-                </>
+                </>,
+                document.body
               );
             })()}
 
