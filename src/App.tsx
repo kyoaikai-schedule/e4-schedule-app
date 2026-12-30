@@ -1,4 +1,5 @@
 import WardScheduleSystem from './WardScheduleSystem'
+import { AuthGate, NoticeBar } from './components/AuthGate'
 
 // 共愛会勤務表管理ポータル (admin-portal) URL
 // VITE_PORTAL_URL で上書き可能。URL が変わったらここ 1 行を更新
@@ -19,7 +20,10 @@ function App() {
         </button>
       </div>
 
-      <WardScheduleSystem />
+      <AuthGate ward="e4" wardName="4階東病棟">
+        {(session) => <WardScheduleSystem session={session} departmentName="4階東病棟" />}
+      </AuthGate>
+      <NoticeBar />
     </>
   )
 }
