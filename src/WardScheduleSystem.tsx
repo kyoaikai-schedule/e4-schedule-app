@@ -1513,7 +1513,9 @@ const WardScheduleSystem = ({ session, departmentName }: { session: WardSession;
 
         if (!response.ok) {
           const err = await response.text();
-          throw new Error(`API Error: ${response.status} ${err}`);
+          let detail = '';
+          try { detail = JSON.parse(err).detail; } catch { /* 本文がJSONでないとき */ }
+          throw new Error(typeof detail === 'string' && detail ? detail : `サーバーエラー（${response.status}）`);
         }
 
         const result = await response.json();
@@ -5869,7 +5871,7 @@ const WardScheduleSystem = ({ session, departmentName }: { session: WardSession;
               ];
 
               const popX = Math.min(editingCell.x, window.innerWidth - 320);
-              const popY = editingCell.y + window.scrollY;
+              const popY = editingCell.y;
               const showAbove = editingCell.y > window.innerHeight - 250;
 
               return (
@@ -5883,7 +5885,7 @@ const WardScheduleSystem = ({ session, departmentName }: { session: WardSession;
                     style={{
                       left: `${popX}px`,
                       top: showAbove ? undefined : `${popY + 4}px`,
-                      bottom: showAbove ? `${window.innerHeight - editingCell.y + window.scrollY + 4}px` : undefined,
+                      bottom: showAbove ? `${window.innerHeight - editingCell.y + 4}px` : undefined,
                     }}
                   >
                     <div className="flex justify-between items-center mb-2">
